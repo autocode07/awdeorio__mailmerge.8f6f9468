@@ -157,32 +157,8 @@ class TemplateMessage(object):
 
     def _transform_attachments(self):
         """Parse Attachment headers and add attachments."""
-        # Do nothing if message has no attachment header
-        if 'attachment' not in self._message:
-            return
-
-        # Make sure the message is multipart.  We need a multipart message in
-        # order to add an attachment.
-        self._make_message_multipart()
-
-        # Add each attachment to the message
-        for path in self._message.get_all('attachment', failobj=[]):
-            path = self._resolve_attachment_path(path)
-            with path.open("rb") as attachment:
-                content = attachment.read()
-            basename = path.parts[-1]
-            part = email.mime.application.MIMEApplication(
-                content,
-                Name=str(basename),
-            )
-            part.add_header(
-                'Content-Disposition',
-                'attachment; filename="{}"'.format(basename),
-            )
-            self._message.attach(part)
-
-        # Remove the attachment header, it's non-standard for email
-        del self._message['attachment']
+        """TODO: Implement this function"""
+        pass
 
     def _resolve_attachment_path(self, path):
         """Find attachment file or raise MailmergeError."""
